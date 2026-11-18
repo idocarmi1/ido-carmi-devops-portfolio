@@ -1,77 +1,106 @@
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import SectionHeader from "./SectionHeader.jsx";
-
 const contactLinks = {
   email: "mailto:idocarmi011@gmail.com",
   github: "https://github.com/idocarmi1",
   linkedin: "https://www.linkedin.com/in/idocarmi011",
 };
-
 function Contact() {
+  const { t } = useLanguage();
   return (
     <section className="section contact-section" id="contact">
-      <SectionHeader eyebrow="Contact" title="Contact">
-        I am currently looking for student or junior opportunities in DevOps, networking, NOC,
-        cyber, product, and information systems roles.
+      <SectionHeader level={1} eyebrow={t("Contact")} title={t("Contact")}>
+        {t(
+          "I am currently looking for student or junior opportunities in IT, DevOps, Linux, Cloud, Infrastructure, NOC Automation, and AI-powered operations.",
+        )}
       </SectionHeader>
 
       <div className="contact-grid">
         <div className="contact-card">
-          <h3>Let&apos;s connect</h3>
+          <h3>{t("Let's connect")}</h3>
           <dl>
             <div>
-              <dt>Email</dt>
+              <dt>{t("Email")}</dt>
               <dd>
-                <a href={contactLinks.email}>idocarmi011@gmail.com</a>
+                <a href={contactLinks.email}>{t("idocarmi011@gmail.com")}</a>
               </dd>
             </div>
             <div>
-              <dt>GitHub</dt>
+              <dt>{t("GitHub")}</dt>
               <dd>
                 <a href={contactLinks.github} target="_blank" rel="noreferrer">
-                  github.com/idocarmi1
+                  {t("github.com/idocarmi1")}
                 </a>
               </dd>
             </div>
             <div>
-              <dt>LinkedIn</dt>
+              <dt>{t("LinkedIn")}</dt>
               <dd>
-                <a href={contactLinks.linkedin} target="_blank" rel="noreferrer">
-                  linkedin.com/in/idocarmi011
+                <a
+                  href={contactLinks.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("linkedin.com/in/idocarmi011")}
                 </a>
               </dd>
             </div>
             <div>
-              <dt>Location</dt>
-              <dd>Ramat Gan, Israel</dd>
+              <dt>{t("Location")}</dt>
+              <dd>{t("Ramat Gan, Israel")}</dd>
             </div>
           </dl>
           <div className="button-row">
             <a className="button primary" href={contactLinks.email}>
-              Email Me
+              {t("Email Me")}
             </a>
-            <a className="button secondary" href={contactLinks.github} target="_blank" rel="noreferrer">
-              GitHub
+            <a
+              className="button secondary"
+              href={contactLinks.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("GitHub")}
             </a>
-            <a className="button secondary" href={contactLinks.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
+            <a
+              className="button secondary"
+              href={contactLinks.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("LinkedIn")}
             </a>
           </div>
         </div>
 
         <div className="resume-card">
-          <p className="eyebrow">Resume</p>
-          <h3>Download Resume</h3>
+          <p className="eyebrow">{t("Resume")}</p>
+          <h3>{t("Download Resume")}</h3>
           <p>
-            Download my updated resume for a concise overview of my experience, education,
-            technical skills, and projects.
+            {t(
+              "A concise overview of my professional background, education, and technical skills.",
+            )}
           </p>
-          <a className="button ghost" href="/resume/Ido-Carmi-Resume.pdf" download>
-            Download Resume
-          </a>
+          <p>{t("Available in English and Hebrew.")}</p>
+          <div className="resume-downloads">
+            <a
+              className="button ghost"
+              href="/resume/Ido-Carmi-Resume.pdf"
+              download
+            >
+              {t("Download English Resume")}
+            </a>
+            <a
+              className="button ghost"
+              href="/resume/Ido-Carmi-Resume-Hebrew.pdf"
+              download
+            >
+              {t("Download Hebrew Resume")}
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
 export default Contact;

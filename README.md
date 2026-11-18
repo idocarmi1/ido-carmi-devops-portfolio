@@ -1,141 +1,92 @@
-# Ido Carmi DevOps Portfolio
+# Ido Carmi — Infrastructure & DevOps Portfolio
 
-Professional personal portfolio website for Ido Carmi, presenting a recruiter-friendly story as a NOC Engineer building a path into DevOps, Cloud Infrastructure, DevSecOps, and AI-powered automation.
+[Visit the live portfolio](https://ido-carmi-devops-portfolio.vercel.app/)
 
-## Purpose
+A bilingual portfolio connecting previous NOC and infrastructure experience at Pelephone with hands-on DevOps, DevSecOps, and automation projects. The responsive navy design helps recruiters scan professional experience, technical skills, and verified project work.
 
-This website highlights:
+## Features
 
-- Professional background in NOC, networking, Linux, monitoring, and infrastructure troubleshooting
-- Technical skills grouped by Linux, networking, DevOps, cloud, Python, and AI automation
-- GitHub projects and a featured DevSecOps CI/CD portfolio project
-- DevOps and AI automation learning roadmap
-- Contact links for recruiters and hiring managers
+- Six pages: Home (`/`), About (`/about`), Skills (`/skills`), Experience (`/experience`), Projects (`/projects`), and Contact (`/contact`).
+- Always-visible **English / עברית** selector on desktop and mobile. English is the first-visit default; the choice persists in localStorage after refresh. Switching language preserves the current page.
+- Hebrew translations, HTML `lang` and `dir`, RTL layouts, translated accessibility labels, keyboard navigation, and reduced-motion support. Technology and repository names remain in English.
+- Nine public repository cards, with DevSecOps first and verified demos where available. The empty Apartment Budget repository is explicitly labeled; no implementation or stack is claimed.
+- Separate professional experience, project practice, and learning skills.
+- English and Hebrew resume downloads. Home selects the current language; Contact offers both files.
 
-The content is intentionally honest and portfolio-focused. It does not invent companies, fake roles, or production AI experience.
+## Technologies and architecture
 
-## Tech Stack
+React 19, Vite 7, JavaScript, and responsive CSS. This is a static frontend with no backend, API credentials, or runtime GitHub dependency.
 
-- React
-- Vite
-- CSS
-- Static content only
-- No backend required
+- `src/App.jsx`: routes, browser history, navigation, and shared layout.
+- `src/components/`: page content and reusable UI.
+- `src/i18n/LanguageContext.jsx`: language preference and document direction.
+- `src/i18n/he.json`: Hebrew UI translations keyed by English source text.
+- `src/data/projectCatalog.js`: local project inventory, bilingual descriptions, verified technologies, and links.
+- `src/data/skills.js`: grouped skills and experience levels.
+- `src/styles.css`: responsive visual design and RTL rules.
+- `public/resume/Ido-Carmi-Resume.pdf`: original English resume.
+- `public/resume/Ido-Carmi-Resume-Hebrew.pdf`: supplied Hebrew resume.
+- `vercel.json`: SPA rewrites for direct access and refresh on the six public routes.
 
-## Install
+## Install and run locally
 
-```bash
-npm install
+Use Node.js 20.19+ or 22.12+ with npm. No environment variables are required.
+
+```powershell
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
-## Run Locally
+Open [the local site](http://127.0.0.1:5174/).
 
-```bash
-npm run dev
-```
+## Build and preview
 
-Vite will print a local URL, usually `http://localhost:5173`.
-
-## Build
-
-```bash
+```powershell
 npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
 ```
 
-The production build will be created in the `dist/` folder.
+The build writes static files to `dist/`. Open [the production preview](http://127.0.0.1:4173/). These commands do not deploy the site.
 
-## Preview Production Build
+## Maintain the project catalog
 
-```bash
-npm run preview
-```
+Edit `src/data/projectCatalog.js`. Array order is display order. Add one object per product, combining source and demo links on the same card:
 
-## Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Import the repository in Vercel.
-3. Keep the default Vite settings:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-4. Deploy.
-
-## Deploy to GitHub Pages
-
-1. Install the GitHub Pages helper if you want to deploy from the command line:
-
-```bash
-npm install --save-dev gh-pages
-```
-
-2. Add these scripts to `package.json`:
-
-```json
+```javascript
 {
-  "predeploy": "npm run build",
-  "deploy": "gh-pages -d dist"
+  id: "repository-name",
+  name: "Project Name",
+  status: "Portfolio project",
+  description: {
+    en: "A short, evidence-based English description.",
+    he: "תיאור קצר בעברית המבוסס על המימוש במאגר.",
+  },
+  tech: ["React", "Vite"],
+  repo: "https://github.com/idocarmi1/repository-name",
+  // Add demo only after verifying a public, working URL.
 }
 ```
 
-3. If deploying to a project page, configure Vite with the correct base path in `vite.config.js`.
-4. Run:
+Verify the public repository, source, dependencies, and README before describing capabilities or technologies. Label simulations, prototypes, and empty repositories honestly. Add a matching Hebrew translation in `src/i18n/he.json` for any new status text. Project descriptions must include both languages. Do not add private repositories or credentials. The catalog works even when GitHub is unavailable.
 
-```bash
-npm run deploy
-```
+See [the inventory review](docs/bilingual-project-review.md) for evidence and inclusion decisions. No public repository was omitted from the reviewed inventory.
 
-## Project Structure
+## Deploy to the existing Vercel project
 
-```text
-src/
-  components/
-    Hero.jsx
-    About.jsx
-    Skills.jsx
-    FeaturedProject.jsx
-    Projects.jsx
-    Roadmap.jsx
-    Notes.jsx
-    Contact.jsx
-  data/
-    projects.js
-    skills.js
-    roadmap.js
-  App.jsx
-  main.jsx
-  styles.css
+The existing `ido-carmi-devops-portfolio` Vercel project is connected to this GitHub repository. Push an approved commit to `main`, then wait for the Vercel deployment status on that commit to complete.
 
-public/
-  resume/
-    Ido-Carmi-Resume.pdf
-  screenshots/
-```
+Project build settings:
 
-## Resume
+- Framework: Vite
+- Install command: `npm ci`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Production branch: `main`
 
-The site includes a `Download Resume` button that points to:
+If automatic deployment is disabled, open the existing project's Vercel dashboard and deploy the same approved `main` commit. Do not create another project. `vercel.json` serves `index.html` for application routes while PDF and image assets retain their own URLs.
 
-```text
-public/resume/Ido-Carmi-Resume.pdf
-```
+After deployment, check the live home page, direct `/projects` access, both languages, language persistence after refresh, the mobile menu, and both resume downloads.
 
-The resume PDF is located at `public/resume/Ido-Carmi-Resume.pdf`.
+## Validation
 
-## Screenshot Placeholder
-
-The featured project includes a clean placeholder for the AI Incident Assistant screenshot. When a screenshot is ready, place it at:
-
-```text
-public/screenshots/ai-incident-assistant.png
-```
-
-The current site uses a designed placeholder card, so deployment does not depend on the image existing.
-
-## Future Improvements
-
-- Add the final resume PDF
-- Replace the AI Incident Assistant placeholder with a real screenshot
-- Add real blog posts for the technical notes section
-- Add more project screenshots
-- Add GitHub Pages configuration if needed
-- Add analytics after deployment
-- Add OpenAI API integration to the AI Incident Assistant project when ready
+Run `npm run build`, then check Home and Projects at desktop and mobile widths in both languages. Confirm keyboard navigation, route preservation on language changes, English on a first visit, Hebrew RTL, persistent language selection after refresh, and both PDF downloads. Browser viewport checks simulate mobile sizes; they do not replace physical-device testing.

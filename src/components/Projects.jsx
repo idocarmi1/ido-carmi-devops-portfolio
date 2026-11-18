@@ -1,92 +1,68 @@
-import { projects } from "../data/projects.js";
+import { projectCatalog } from "../data/projectCatalog.js";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import SectionHeader from "./SectionHeader.jsx";
-
-const categoryOrder = ["DevOps / CI-CD", "AI & Business Automation", "Portfolio / Frontend"];
-
-const projectsByCategory = categoryOrder.map((category) => ({
-  category,
-  items: projects.filter((project) => project.category === category),
-}));
-
-function Projects() {
+export default function Projects() {
+  const { language, t } = useLanguage();
   return (
-    <section className="section section-band" id="projects">
-      <SectionHeader eyebrow="GitHub Work" title="Projects">
-        Professional portfolio projects focused on DevOps, automation, business workflows, and
-        presentation quality.
-      </SectionHeader>
-
-      <div className="project-category-stack">
-        {projectsByCategory.map(
-          ({ category, items }) =>
-            items.length > 0 && (
-              <div className="project-category-group" key={category}>
-                <div className="project-category-heading">
-                  <span>{category}</span>
-                </div>
-                <div className="card-grid projects-grid">
-                  {items.map((project) => {
-                    const links =
-                      project.links ||
-                      (project.repo
-                        ? [
-                            {
-                              label: project.linkLabel || "View Repository",
-                              url: project.repo,
-                              variant: "text",
-                            },
-                          ]
-                        : []);
-
-                    return (
-                      <article
-                        className={`card project-card${project.isFeatured ? " featured-project-card" : ""}`}
-                        key={project.name}
-                      >
-                        <div className="project-card-copy">
-                          <span className="project-category-badge">{project.category}</span>
-                          <h3>{project.name}</h3>
-                          <p>{project.description}</p>
-                          {project.context && <p className="project-context">{project.context}</p>}
-                        </div>
-                        <div className="badge-list">
-                          {project.tech.map((tech) => (
-                            <span className="badge" key={tech}>
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                        {links.length > 0 && (
-                          <div className="project-actions">
-                            {links.map((link) => (
-                              <a
-                                className={
-                                  link.variant === "primary"
-                                    ? "button primary compact"
-                                    : link.variant === "secondary"
-                                      ? "button secondary compact"
-                                      : "text-link"
-                                }
-                                href={link.url}
-                                key={link.label}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {link.label}
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            ),
+    <section className="section" id="projects">
+      <SectionHeader
+        eyebrow={t("Public projects")}
+        title={
+          language === "he"
+            ? projectCatalog.length + " פרויקטים ומאגרים"
+            : projectCatalog.length + " projects & repositories"
+        }
+      >
+        {t(
+          "Verified public repositories, including small tools and learning projects.",
         )}
+      </SectionHeader>
+      <div className="card-grid projects-grid">
+        {projectCatalog.map((project) => (
+          <article className="card project-card" key={project.id}>
+            <p className="project-label">{t(project.status)}</p>
+            <h2 className="project-name">
+              <bdi dir="ltr">{project.name}</bdi>
+            </h2>
+            <p>{project.description[language]}</p>
+            {project.tech.length ? (
+              <div className="badge-list">
+                {project.tech.map((tech) => (
+                  <span className="badge" key={tech}>
+                    <bdi dir="ltr">{tech}</bdi>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="project-note">
+                {t("Technology not yet verifiable")}
+              </p>
+            )}
+            <div className="project-links">
+              <a
+                className="text-link"
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("View Repository ↗")}
+                <span className="sr-only"> — {project.name}</span>
+              </a>
+              {project.demo && (
+                <a
+                  className="text-link"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("View Live Demo ↗")}
+                  <span className="sr-only"> — {project.name}</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
 }
-
-export default Projects;

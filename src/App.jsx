@@ -1,11 +1,15 @@
-import { useEffect, useState } from "react";
-import AboutPage from "./pages/AboutPage.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
-import ExperiencePage from "./pages/ExperiencePage.jsx";
-import Home from "./pages/Home.jsx";
-import ProjectsPage from "./pages/ProjectsPage.jsx";
-import SkillsPage from "./pages/SkillsPage.jsx";
-
+import LanguageSwitcher from "./components/LanguageSwitcher.jsx";
+import { useLanguage } from "./i18n/LanguageContext.jsx";
+import { useEffect, useRef, useState } from "react";
+import About from "./components/About.jsx";
+import Contact from "./components/Contact.jsx";
+import Experience from "./components/Experience.jsx";
+import FeaturedProject from "./components/FeaturedProject.jsx";
+import Hero from "./components/Hero.jsx";
+import Notes from "./components/Notes.jsx";
+import Projects from "./components/Projects.jsx";
+import Roadmap from "./components/Roadmap.jsx";
+import Skills from "./components/Skills.jsx";
 const navItems = [
   ["Home", "/"],
   ["About", "/about"],
@@ -14,94 +18,212 @@ const navItems = [
   ["Projects", "/projects"],
   ["Contact", "/contact"],
 ];
-
-const routes = {
-  "/": <Home />,
-  "/about": <AboutPage />,
-  "/skills": <SkillsPage />,
-  "/experience": <ExperiencePage />,
-  "/projects": <ProjectsPage />,
-  "/contact": <ContactPage />,
+const legacyRoutes = {
+  "#about": "/about",
+  "#skills": "/skills",
+  "#experience": "/experience",
+  "#projects": "/projects",
+  "#contact": "/contact",
 };
-
-function getCurrentPath() {
-  return window.location.pathname in routes ? window.location.pathname : "/";
+function currentPath() {
+  return window.location.pathname.replace(/\/$/, "") || "/";
 }
-
-function App() {
-  const [currentPath, setCurrentPath] = useState(getCurrentPath);
-  const currentPage = routes[currentPath] || routes["/"];
-
+export default function App() {
+  const { t, language } = useLanguage();
+  const [path, setPath] = useState(currentPath);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const mainRef = useRef(null);
   useEffect(() => {
-    const handlePopState = () => setCurrentPath(getCurrentPath());
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  useEffect(() => {
-    const handleDocumentClick = (event) => {
-      const link = event.target.closest("a");
-      if (!link || event.defaultPrevented || link.target || link.hasAttribute("download")) {
-        return;
-      }
-
-      const url = new URL(link.href);
-      if (url.origin !== window.location.origin || !(url.pathname in routes)) {
-        return;
-      }
-
-      event.preventDefault();
-      if (url.pathname !== window.location.pathname) {
-        window.history.pushState({}, "", url.pathname);
-        setCurrentPath(url.pathname);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const onPop = () => {
+      setPath(currentPath());
+      setMenuOpen(false);
     };
-
-    document.addEventListener("click", handleDocumentClick);
-    return () => document.removeEventListener("click", handleDocumentClick);
-  }, []);
-
-  const navigate = (path) => (event) => {
-    event.preventDefault();
-    if (path === currentPath) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
+    const onClick = (event) => {
+      const link = event.target.closest("a");
+      if (
+        !link ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        link.target ||
+        link.hasAttribute("download")
+      )
+        return;
+      const url = new URL(link.href);
+      if (
+        url.origin !== location.origin ||
+        url.hash ||
+        !navItems.some(([, p]) => p === url.pathname)
+      )
+        return;
+      event.preventDefault();
+      if (url.pathname !== currentPath())
+        window.history.pushState({}, "", url.pathname);
+      setPath(url.pathname);
+      setMenuOpen(false);
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() =>
+        mainRef.current?.focus({
+          preventScroll: true,
+        }),
+      );
+    };
+    if (location.pathname === "/" && legacyRoutes[location.hash]) {
+      history.replaceState({}, "", legacyRoutes[location.hash]);
+      setPath(currentPath());
     }
-    window.history.pushState({}, "", path);
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.addEventListener("popstate", onPop);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
+  useEffect(() => {
+    document.title =
+      t(navItems.find(([, p]) => p === path)?.[0] || "Page not found") +
+      " | " +
+      t("Ido Carmi");
+  }, [path, language]);
+  const pages = {
+    "/": (
+      <>
+        <Hero />
+        <Experience compact />
+        <FeaturedProject />
+        <section className="section contact-banner">
+          <div>
+            <p className="eyebrow">{t("LET'S CONNECT")}</p>
+            <h2>{t("Looking for an operations-minded teammate?")}</h2>
+            <p>
+              {t(
+                "Open to IT, infrastructure, and junior DevOps opportunities.",
+              )}
+            </p>
+          </div>
+          <a className="button secondary" href="/contact">
+            {t("Get in touch \u2197")}
+          </a>
+        </section>
+        <details className="section learning-details">
+          <summary>{t("Learning roadmap & draft technical notes")}</summary>
+          <Roadmap />
+          <Notes />
+        </details>
+      </>
+    ),
+    "/about": <About />,
+    "/skills": <Skills />,
+    "/experience": <Experience />,
+    "/projects": (
+      <>
+        <div className="section page-intro">
+          <p className="eyebrow">{t("BUILDING THROUGH PRACTICE")}</p>
+          <h1>
+            {t("Projects")}
+            <span className="name-dot">.</span>
+          </h1>
+          <p>
+            {t(
+              "Delivery automation, infrastructure as code, and practical tools.",
+            )}
+            <br />
+            {t("Personal projects that connect learning with implementation.")}
+          </p>
+        </div>
+        <Projects />
+      </>
+    ),
+    "/contact": <Contact />,
   };
-
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">
-        Skip to main content
+        {t("Skip to main content")}
       </a>
       <header className="site-header">
-        <a className="brand" href="/" onClick={navigate("/")} aria-label="Ido Carmi portfolio home">
-          <span className="brand-mark">IC</span>
-          <span>Ido Carmi</span>
+        <a
+          className="brand"
+          href="/"
+          aria-label={t("Ido Carmi portfolio home")}
+        >
+          <span className="brand-mark">
+            {t("IC")}
+            <span>.</span>
+          </span>
+          <span>
+            {t("Ido Carmi")}
+            <small>{t("INFRASTRUCTURE & DEVOPS")}</small>
+          </span>
         </a>
-        <nav className="nav-links" aria-label="Main navigation">
-          {navItems.map(([label, path]) => (
+        <LanguageSwitcher />
+        <button
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {t("Menu")}
+          <span aria-hidden="true">{menuOpen ? "−" : "+"}</span>
+        </button>
+        <nav
+          id="main-navigation"
+          className={"nav-links" + (menuOpen ? " is-open" : "")}
+          aria-label={t("Main navigation")}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setMenuOpen(false);
+              document.querySelector(".menu-toggle")?.focus();
+            }
+          }}
+        >
+          {navItems.map(([label, href]) => (
             <a
-              aria-current={currentPath === path ? "page" : undefined}
-              href={path}
-              key={path}
-              onClick={navigate(path)}
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
             >
-              {label}
+              {t(label)}
             </a>
           ))}
         </nav>
       </header>
-
-      <main className="page-main" id="main-content">
-        {currentPage}
+      <main ref={mainRef} id="main-content" tabIndex={-1}>
+        {pages[path] || (
+          <section className="section">
+            <h1>{t("Page not found")}</h1>
+            <a className="text-link" href="/">
+              {t("Return home \u2197")}
+            </a>
+          </section>
+        )}
       </main>
+      <footer className="site-footer">
+        <p>
+          <strong>{t("Ido Carmi")}</strong>
+          <span>{t("NOC & Infrastructure \xB7 DevOps Portfolio")}</span>
+        </p>
+        <div>
+          <a
+            href="https://github.com/idocarmi1"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("GitHub \u2197")}
+          </a>
+          <a
+            href="https://www.linkedin.com/in/idocarmi011"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("LinkedIn \u2197")}
+          </a>
+          <a href="/contact">{t("Contact \u2197")}</a>
+        </div>
+      </footer>
     </div>
   );
 }
-
-export default App;
