@@ -254,7 +254,7 @@ li {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center top;
 }
 .hero-portrait figcaption {
   padding: 19px 0 0;

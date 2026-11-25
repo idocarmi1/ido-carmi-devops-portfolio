@@ -1,6 +1,6 @@
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { useState } from "react";
-const profilePhotoPath = "/images/profile-photo.jpg";
+const profilePhotoPath = "/images/profile-photo-ono.jpg";
 const altText = "Ido Carmi professional profile photo";
 function ProfilePhoto({ variant = "default" }) {
   const { t } = useLanguage();
