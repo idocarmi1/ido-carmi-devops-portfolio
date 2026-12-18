@@ -3,7 +3,10 @@ function SectionHeader({ eyebrow, title, children, level = 2 }) {
   return (
     <div className="section-header">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <Heading>{title}</Heading>
+      <Heading>
+        {title}
+        {level === 1 && <span className="name-dot" aria-hidden="true">.</span>}
+      </Heading>
       {children && <p>{children}</p>}
     </div>
   );

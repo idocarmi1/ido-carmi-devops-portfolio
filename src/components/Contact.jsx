@@ -9,7 +9,7 @@ function Contact() {
   const { t } = useLanguage();
   return (
     <section className="section contact-section" id="contact">
-      <SectionHeader level={1} eyebrow={t("Contact")} title={t("Contact")}>
+      <SectionHeader level={1} eyebrow={t("LET'S CONNECT")} title={t("Contact")}>
         {t(
           "I am currently looking for student or junior opportunities in IT, DevOps, Linux, Cloud, Infrastructure, NOC Automation, and AI-powered operations.",
         )}

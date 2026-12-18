@@ -1,3 +1,4 @@
+import SectionHeader from "./components/SectionHeader.jsx";
 import LanguageSwitcher from "./components/LanguageSwitcher.jsx";
 import { useLanguage } from "./i18n/LanguageContext.jsx";
 import { useEffect, useRef, useState } from "react";
@@ -88,6 +89,7 @@ export default function App() {
       " | " +
       t("Ido Carmi");
   }, [path, language]);
+  const chapter = navItems.findIndex(([, href]) => href === path) + 1;
   const pages = {
     "/": (
       <>
@@ -121,18 +123,17 @@ export default function App() {
     "/projects": (
       <>
         <div className="section page-intro">
-          <p className="eyebrow">{t("BUILDING THROUGH PRACTICE")}</p>
-          <h1>
-            {t("Projects")}
-            <span className="name-dot">.</span>
-          </h1>
-          <p>
+          <SectionHeader
+            level={1}
+            eyebrow={t("BUILDING THROUGH PRACTICE")}
+            title={t("Projects")}
+          >
             {t(
               "Delivery automation, infrastructure as code, and practical tools.",
             )}
             <br />
             {t("Personal projects that connect learning with implementation.")}
-          </p>
+          </SectionHeader>
         </div>
         <Projects />
       </>
@@ -191,7 +192,12 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <main ref={mainRef} id="main-content" tabIndex={-1}>
+      <main
+        ref={mainRef}
+        id="main-content"
+        tabIndex={-1}
+        style={{ "--chapter": `"${String(chapter).padStart(2, "0")}"` }}
+      >
         {pages[path] || (
           <section className="section">
             <h1>{t("Page not found")}</h1>
