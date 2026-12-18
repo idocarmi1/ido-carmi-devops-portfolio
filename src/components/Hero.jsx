@@ -1,10 +1,33 @@
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import ProfilePhoto from "./ProfilePhoto.jsx";
+import ProjectShelf from "./ProjectShelf.jsx";
+import "./Hero.css";
+
+function Outbound() {
+  return (
+    <svg className="outbound" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M2 14 14 2M3 2h11v11" />
+    </svg>
+  );
+}
+
+function highlight(event) {
+  if (event.pointerType !== "mouse" ||
+      !matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+  const { currentTarget: hero, clientX, clientY } = event;
+  const bounds = hero.getBoundingClientRect();
+  hero.style.setProperty("--spot", `${clientX - bounds.left}px ${clientY - bounds.top}px`);
+}
+
 export default function Hero() {
   const { t, language } = useLanguage();
   return (
-    <section className="hero section" id="top">
-      <div className="hero-content">
+    <section className="folio section" id="top" onPointerMove={highlight}
+      onPointerLeave={event => event.currentTarget.style.removeProperty("--spot")}>
+      <svg className="wordmark" viewBox="0 0 1180 185" dir="ltr" aria-hidden="true">
+        <text x="0" y="170" textLength="1178" lengthAdjust="spacingAndGlyphs">IDO CARMI</text>
+      </svg>
+      <div className="bio">
         <p className="eyebrow">
           {t("OPERATIONS EXPERIENCE. AUTOMATION MINDSET.")}
         </p>
@@ -12,12 +35,12 @@ export default function Hero() {
           {t("Ido Carmi")}
           <span className="name-dot">.</span>
         </h1>
-        <p className="hero-title">
+        <p className="role">
           {t("NOC & Infrastructure")}
           <br />
           <span>{t("DevOps Portfolio")}</span>
         </p>
-        <p className="hero-copy">
+        <p className="summary">
           {t(
             "Hands-on network operations experience at Pelephone, with a focus on monitoring, troubleshooting, and incident handling. Building on that foundation through practical DevOps and automation projects.",
           )}
@@ -25,7 +48,7 @@ export default function Hero() {
         <div className="hero-actions">
           <a className="button primary" href="/projects">
             {t("View Projects")}
-            <span aria-hidden="true">↗</span>
+            <Outbound />
           </a>
           <a
             className="button secondary"
@@ -46,25 +69,22 @@ export default function Hero() {
             target="_blank"
             rel="noreferrer"
           >
-            {t("LinkedIn \u2197")}
+            {t("LinkedIn")} <Outbound />
           </a>
           <a
             href="https://github.com/idocarmi1"
             target="_blank"
             rel="noreferrer"
           >
-            {t("GitHub \u2197")}
+            {t("GitHub")} <Outbound />
           </a>
           <span>{t("Ramat Gan, Israel")}</span>
         </div>
       </div>
-      <figure className="hero-portrait">
+      <div className="portrait">
         <ProfilePhoto variant="hero-photo" />
-        <figcaption>
-          <span>{t("FROM NETWORK OPERATIONS")}</span>
-          <strong>{t("To infrastructure & automation")}</strong>
-        </figcaption>
-      </figure>
+      </div>
+      <ProjectShelf />
       <div className="hero-bottom">
         <span>{t("PROFESSIONAL FOUNDATION")}</span>
         <p>
@@ -74,7 +94,7 @@ export default function Hero() {
           <b>/</b>
           {t("Network troubleshooting")}
         </p>
-        <a href="/experience">{t("Explore experience \u2197")}</a>
+        <a href="/experience">{t("Explore experience")} <Outbound /></a>
       </div>
     </section>
   );
