@@ -1,0 +1,411 @@
+.projects-grid .spotlight-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
+  gap: 1.35rem;
+  min-width: 0;
+  background:
+    radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 9%, transparent), transparent 68%),
+    var(--surface);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.projects-grid .spotlight-card:is(:hover, :focus-within) {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--accent) 40%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.project-card-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-card-copy .project-links {
+  margin-top: auto;
+  padding-top: .65rem;
+  row-gap: 0;
+}
+
+.project-links .text-link {
+  gap: .35rem;
+}
+
+.project-links .text-link:dir(rtl) > [aria-hidden] {
+  transform: scaleX(-1);
+}
+
+.project-visual {
+  --visual-tint: color-mix(in srgb, var(--accent) 12%, transparent);
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 12rem;
+  margin: 0;
+  padding: clamp(.8rem, 2vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 0, var(--visual-tint), transparent 85%), var(--bg);
+}
+
+.project-visual figcaption {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.pipeline-stages,
+.automation-steps,
+.task-preview-list,
+.token-pieces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  text-align: center;
+}
+
+.pipeline-stages li {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: .6rem;
+  padding-inline: .15rem;
+  color: var(--text);
+  font-size: .69rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pipeline-stages li:not(:last-child)::before {
+  position: absolute;
+  inset-block-start: .625rem;
+  inset-inline-start: 50%;
+  width: 100%;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 55%, var(--line));
+  content: "";
+}
+
+.pipeline-node {
+  z-index: 1;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 10px var(--accent);
+}
+
+.pipeline-stages li:last-child .pipeline-node {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pipeline-visual[data-visible="true"] .pipeline-node {
+    animation: pipeline-pulse .95s ease-out both;
+    animation-delay: calc(var(--step) * .48s);
+  }
+
+  @keyframes pipeline-pulse {
+    50% {
+      background-color: var(--accent);
+      filter: drop-shadow(0 0 8px var(--accent));
+    }
+  }
+}
+
+.automation-steps {
+  display: grid;
+  gap: .65rem;
+}
+
+.automation-steps li,
+.task-preview-list li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+  padding: .4rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: .76rem;
+}
+
+.automation-steps li {
+  position: relative;
+}
+
+.automation-steps li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: 100%;
+  width: 1px;
+  height: .72rem;
+  background: var(--accent);
+  content: "";
+}
+
+.automation-steps li > span {
+  color: var(--accent);
+  font: .7rem ui-monospace, monospace;
+}
+
+.task-preview-list {
+  display: grid;
+  gap: .3rem;
+}
+
+.task-preview-list strong,
+.task-preview-list small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.task-preview-list small {
+  color: var(--muted);
+}
+
+.task-preview-icon {
+  flex: 0 0 .65rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+
+.task-preview-icon[data-state="active"] {
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+}
+
+.task-preview-icon[data-state="done"] {
+  background: var(--accent);
+}
+
+.task-preview-status {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-size: .68rem;
+  text-align: end;
+}
+
+.tokens-visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+}
+
+.token-example {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  text-align: center;
+}
+
+.token-example > code {
+  padding: .3rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: .85rem;
+}
+
+.token-connector {
+  width: 1px;
+  height: .85rem;
+  background: var(--accent);
+}
+
+.token-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+}
+
+.token-pieces li {
+  padding: .28rem .45rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-radius: 5px;
+  background: var(--visual-tint);
+  font-size: .82rem;
+}
+
+.token-pieces li:nth-child(2) {
+  background: var(--surface);
+  border-style: dashed;
+}
+
+.token-pieces small {
+  display: block;
+  color: var(--muted);
+  font: .67rem ui-monospace, monospace;
+}
+
+.browser-preview-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.browser-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .45rem .6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.browser-preview-bar span {
+  width: .32rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .65;
+}
+
+.browser-preview-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.skills-bento .skill-card {
+  min-width: 0;
+}
+
+.skills-bento .skill-card-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.skills-bento .skill-card:first-child {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background:
+    radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 20%, transparent), transparent 92%),
+    var(--surface);
+}
+
+.skills-bento .skill-card:first-child h2 {
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+}
+
+.experience-rail {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-inline-start: clamp(1.45rem, 4vw, 3.5rem);
+}
+
+.experience-rail::before {
+  position: absolute;
+  inset-inline-start: .48rem;
+  inset-block: 2.4rem 0;
+  width: 1px;
+  background: linear-gradient(var(--accent), var(--line));
+  content: "";
+}
+
+.experience-rail .experience-card {
+  position: relative;
+  margin: 0;
+}
+
+.experience-rail .experience-card::before {
+  position: absolute;
+  inset-inline-end: calc(100% + clamp(1.45rem, 4vw, 3.5rem) - .95rem);
+  inset-block-start: 2rem;
+  width: .9rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 8px var(--accent);
+  content: "";
+}
+
+.experience-rail .experience-card + .experience-card::before {
+  box-shadow: none;
+}
+
+@media (min-width: 701px) {
+  .skills-grid.skills-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .skills-bento .skill-card {
+    grid-column: span 6;
+  }
+
+  .skills-bento .skill-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 950px) {
+  .projects-grid .spotlight-card:first-child {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .skills-bento .skill-card:first-child {
+    grid-column: span 8;
+  }
+
+  .skills-bento .skill-card:nth-child(n+2):nth-child(-n+5) {
+    grid-column: span 4;
+  }
+
+  .skills-bento .skill-card:last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-grid .spotlight-card {
+    transition: none;
+  }
+}
+
+.experience-rail .experience-card h2 {
+  margin-top: 16px;
+  font-size: clamp(1.5rem, 2.5vw, 1.6rem);
+}
+
+.experience-rail .experience-card h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projects-grid .spotlight-card {
+    position: relative;
+  }
+
+  .spotlight-card::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(15rem circle at var(--spotlight-position, 50% 50%),
+      color-mix(in srgb, var(--accent) 12%, transparent), transparent);
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+    content: "";
+  }
+
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}

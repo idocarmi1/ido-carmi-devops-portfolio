@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { skills } from "../data/skills.js";
+import "./PortfolioShowcase.css";
 import SectionHeader from "./SectionHeader.jsx";
 export default function Skills() {
   const { t } = useLanguage();
@@ -14,15 +15,15 @@ export default function Skills() {
           "Professional operations experience, technical background, and tools practiced in personal projects.",
         )}
       </SectionHeader>
-      <div className="card-grid skills-grid">
+      <div className="card-grid skills-grid skills-bento">
         {skills.map((group, index) => (
           <article className="card skill-card" key={t(group.title)}>
             <span className="project-label">{t(group.level)}</span>
             <div className="skill-card-header">
-              <span className="skill-marker">
+              <span className="skill-marker" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3>{t(group.title)}</h3>
+              <h2>{t(group.title)}</h2>
             </div>
             <div className="badge-list">
               {group.items.map((item) => (

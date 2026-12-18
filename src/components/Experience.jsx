@@ -1,7 +1,10 @@
 import { useLanguage } from "../i18n/LanguageContext.jsx";
+import "./PortfolioShowcase.css";
 import SectionHeader from "./SectionHeader.jsx";
 export default function Experience({ compact = false }) {
   const { t } = useLanguage();
+  const RoleHeading = compact ? "h3" : "h2";
+  const DetailHeading = compact ? "h4" : "h3";
   return (
     <section className="section" id="experience">
       <div className="section-heading-row">
@@ -20,43 +23,45 @@ export default function Experience({ compact = false }) {
           </a>
         )}
       </div>
-      <article className="experience-card">
-        <div>
-          <span className="project-label">{t("PREVIOUS EXPERIENCE")}</span>
-          <h3>{t("Pelephone")}</h3>
-          <p>{t("Network Engineer / NOC")}</p>
-        </div>
-        <div>
-          <h4>{t("Monitoring, troubleshooting & incident handling")}</h4>
-          <p>
-            {t(
-              "Monitored network infrastructure, investigated incidents, and worked with vendors to support operational troubleshooting in a telecom environment.",
-            )}
-          </p>
-          <ul>
-            <li>{t("Network monitoring and incident investigation")}</li>
-            <li>{t("Troubleshooting network systems under pressure")}</li>
-            <li>{t("Vendor coordination and operational communication")}</li>
-          </ul>
-        </div>
-      </article>
-      {!compact && (
+      <div className={compact ? undefined : "experience-rail"}>
         <article className="experience-card">
           <div>
-            <span className="project-label">{t("MILITARY EXPERIENCE")}</span>
-            <h3>{t("Israeli Air Force")}</h3>
-            <p>{t("Network Manager")}</p>
+            <span className="project-label">{t("PREVIOUS EXPERIENCE")}</span>
+            <RoleHeading>{t("Pelephone")}</RoleHeading>
+            <p>{t("Network Engineer / NOC")}</p>
           </div>
           <div>
-            <h4>{t("Network management & technical responsibility")}</h4>
+            <DetailHeading>{t("Monitoring, troubleshooting & incident handling")}</DetailHeading>
             <p>
               {t(
-                "Network management, technical responsibility, and operational communication.",
+                "Monitored network infrastructure, investigated incidents, and worked with vendors to support operational troubleshooting in a telecom environment.",
               )}
             </p>
+            <ul>
+              <li>{t("Network monitoring and incident investigation")}</li>
+              <li>{t("Troubleshooting network systems under pressure")}</li>
+              <li>{t("Vendor coordination and operational communication")}</li>
+            </ul>
           </div>
         </article>
-      )}
+        {!compact && (
+          <article className="experience-card">
+            <div>
+              <span className="project-label">{t("MILITARY EXPERIENCE")}</span>
+              <h2>{t("Israeli Air Force")}</h2>
+              <p>{t("Network Manager")}</p>
+            </div>
+            <div>
+              <h3>{t("Network management & technical responsibility")}</h3>
+              <p>
+                {t(
+                  "Network management, technical responsibility, and operational communication.",
+                )}
+              </p>
+            </div>
+          </article>
+        )}
+      </div>
     </section>
   );
 }
