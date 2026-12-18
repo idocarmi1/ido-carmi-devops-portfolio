@@ -14,7 +14,7 @@ export default function Projects() {
         }
       >
         {t(
-          "Verified public repositories, including small tools and learning projects.",
+          "Selected projects in DevSecOps, automation, and web development.",
         )}
       </SectionHeader>
       <div className="card-grid projects-grid">

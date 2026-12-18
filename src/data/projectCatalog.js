@@ -1,4 +1,4 @@
-// Public GitHub inventory verified on 2026-11-18. No runtime GitHub requests.
+// Selected public projects verified on 2026-11-18. No runtime GitHub requests.
 export const projectCatalog = [
   {
     id: "devsecops-ci-cd-pipeline",
@@ -18,17 +18,6 @@ export const projectCatalog = [
       "Nginx",
     ],
     repo: "https://github.com/idocarmi1/devsecops-ci-cd-pipeline",
-  },
-  {
-    id: "apartment-budget-demo",
-    name: "Apartment Budget",
-    status: "Public repository — no code yet",
-    description: {
-      en: "A public repository for the apartment budget project. It is currently empty, so implementation details, technologies, and a working demo cannot yet be verified.",
-      he: "המאגר הציבורי של פרויקט תקציב הדירה. המאגר כרגע ריק, ולכן עדיין לא ניתן לאמת פרטי מימוש, טכנולוגיות או דמו פעיל.",
-    },
-    tech: [],
-    repo: "https://github.com/idocarmi1/apartment-budget-demo",
   },
   {
     id: "ai-business-automation-advisor",
@@ -77,38 +66,5 @@ export const projectCatalog = [
     tech: ["React", "Vite", "JavaScript", "CSS"],
     repo: "https://github.com/idocarmi1/ido-carmi-devops-portfolio",
     demo: "https://ido-carmi-devops-portfolio.vercel.app/",
-  },
-  {
-    id: "python-file-organizer",
-    name: "Python File Organizer",
-    status: "Python utility",
-    description: {
-      en: "A command-line script that sorts images, videos, and documents into folders by file extension, using Python's os and shutil modules.",
-      he: "סקריפט בשורת הפקודה שממיין תמונות, סרטונים ומסמכים לתיקיות לפי סיומת הקובץ, באמצעות המודולים os ו־shutil של Python.",
-    },
-    tech: ["Python", "os", "shutil"],
-    repo: "https://github.com/idocarmi1/python-file-organizer",
-  },
-  {
-    id: "python-api-user-finder",
-    name: "Python API User Finder",
-    status: "Python utility",
-    description: {
-      en: "A CLI utility that finds the closest sample user by latitude using JSONPlaceholder and retrieves random user names from Random User.",
-      he: "כלי בשורת הפקודה שמאתר משתמש לדוגמה לפי קו הרוחב הקרוב ביותר באמצעות JSONPlaceholder, ומביא שמות משתמשים אקראיים מ־Random User.",
-    },
-    tech: ["Python", "Requests", "JSON"],
-    repo: "https://github.com/idocarmi1/python-api-user-finder",
-  },
-  {
-    id: "python-word-guess-game",
-    name: "Python Word Guess Game",
-    status: "CLI game",
-    description: {
-      en: "A terminal phrase-guessing game with letter validation, scoring, random phrase selection, and a time-based bonus.",
-      he: "משחק ניחוש ביטויים במסוף, עם בדיקת קלט של אותיות, ניקוד, בחירה אקראית של ביטוי ובונוס לפי זמן.",
-    },
-    tech: ["Python", "random", "time"],
-    repo: "https://github.com/idocarmi1/python-word-guess-game",
   },
 ];
