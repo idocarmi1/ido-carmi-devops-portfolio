@@ -1,3 +1,4 @@
+import ChapterTransition from "./components/ChapterTransition.jsx";
 import SectionHeader from "./components/SectionHeader.jsx";
 import LanguageSwitcher from "./components/LanguageSwitcher.jsx";
 import { useLanguage } from "./i18n/LanguageContext.jsx";
@@ -206,6 +207,7 @@ export default function App() {
             </a>
           </section>
         )}
+        {chapter > 0 && <ChapterTransition next={navItems[chapter % navItems.length]} number={chapter % navItems.length + 1} />}
       </main>
       <footer className="site-footer">
         <p>

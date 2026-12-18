@@ -1,0 +1,106 @@
+.chapter-transition {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.chapter-transition a {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(12rem, 24vw, 18rem);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: clamp(1.35rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.chapter-teaser {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 22%;
+  font-weight: 600;
+}
+.chapter-teaser span:first-child { text-align: end; }
+.chapter-teaser span:last-child { text-align: start; color: var(--accent); }
+.chapter-window {
+  display: grid;
+  position: relative;
+  align-self: stretch;
+  place-items: center;
+  padding: 1.5rem;
+  border-radius: inherit;
+  background:
+    linear-gradient(#83adff0d 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, #83adff0d 1px, transparent 1px) center / 28px 28px,
+    repeating-radial-gradient(circle, transparent 0 31px, #83adff35 32px, transparent 33px),
+    radial-gradient(ellipse at center, #203d70, var(--surface) 80%);
+}
+.chapter-number {
+  position: absolute;
+  inset-inline-start: 15%;
+  transform: translateX(-50%);
+  font-size: clamp(3rem, 13vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+.chapter-number:dir(rtl) { transform: translateX(50%); }
+.chapter-destination { position: relative; }
+.chapter-destination small {
+  display: block;
+  font-size: .8rem;
+  margin-bottom: .8rem;
+  text-transform: uppercase;
+}
+.chapter-transition a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 600px) {
+  .chapter-transition a { font-size: 1.25rem; }
+  .chapter-destination { padding-inline-start: 20%; }
+  .chapter-destination strong { font-size: clamp(1.2rem, 6vw, 1.75rem); }
+  .chapter-number { -webkit-text-stroke-width: 1px; }
+}
+@keyframes chapter-slide {
+  from { inset-inline-start: 50%; font-size: clamp(1.5rem, 5vw, 4rem); }
+  to { inset-inline-start: 15%; }
+}
+@keyframes aperture-open {
+  from { clip-path: inset(32% 41% round 18px); }
+  to { clip-path: inset(0 round 12px); }
+}
+@keyframes aperture-part {
+  from { opacity: 1; gap: 22%; }
+  40%, to { opacity: 0; gap: 55%; }
+}
+@keyframes aperture-reveal {
+  from, 25% { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+    .chapter-transition a {
+      view-timeline-name: --aperture;
+    }
+    .chapter-transition a:not(:focus-visible) .chapter-teaser {
+      display: grid;
+      animation-name: aperture-part;
+    }
+    .chapter-transition a:not(:focus-visible) .chapter-window {
+      animation-name: aperture-open;
+    }
+    .chapter-transition a:not(:focus-visible) .chapter-destination {
+      animation-name: aperture-reveal;
+    }
+    .chapter-transition a:not(:focus-visible) .chapter-number {
+      animation-name: chapter-slide;
+    }
+    .chapter-transition a span {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timeline: --aperture;
+      animation-range: entry 48% entry 100%;
+    }
+  }
+}
